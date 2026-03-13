@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Time WhatsApp Icon Builder</title>
+  <meta name="description" content="Build a WhatsApp-ready prayer time profile image and edit prayer times in one place.">
+  <style>
+    :root {
+      --bg: #0d0d0e;
+      --bg-soft: #171719;
+      --panel: rgba(255, 255, 255, 0.04);
+      --panel-2: #1d1d20;
+      --text: #f5f0e7;
+      --muted: #b9ae9a;
+      --accent: #d8bf87;
+      --accent-2: #b89658;
+      --line: rgba(216, 191, 135, 0.2);
+      --danger: #d68f8f;
+      --radius: 26px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(216, 191, 135, 0.12), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(184, 150, 88, 0.09), transparent 24%),
+        linear-gradient(180deg, #101113 0%, #090909 100%);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .shell {
+      width: min(1280px, calc(100% - 28px));
+      margin: 14px auto;
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), rgba(255, 255, 255, 0.015));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .controls {
+      padding: 24px;
+      position: sticky;
+      top: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+
+    .intro {
+      margin: 10px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .section-title {
+      margin: 22px 0 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 15px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: rgba(216, 191, 135, 0.55);
+      box-shadow: 0 0 0 4px rgba(216, 191, 135, 0.12);
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .actions,
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .secondary-actions {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    button {
+      border: 1px solid rgba(216, 191, 135, 0.22);
+      border-radius: 999px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: #161616;
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--text);
+    }
+
+    button.warn {
+      background: transparent;
+      color: var(--danger);
+      border-color: rgba(214, 143, 143, 0.28);
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .preview-card {
+      padding: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 8px 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    #preview {
+      width: min(100%, 860px);
+      aspect-ratio: 1 / 1;
+      display: block;
+      border-radius: 34px;
+    }
+
+    .footer-note {
+      padding: 14px 8px 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 1050px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 18px, 100%);
+        gap: 14px;
+      }
+
+      .controls,
+      .preview-card {
+        padding: 16px;
+      }
+
+      .field-grid,
+      .actions,
+      .secondary-actions {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card controls">
+      <h1>Prayer Time WhatsApp Icon Builder</h1>
+      <p class="intro">Edit the fields, preview the artwork instantly, then download it as an SVG or PNG for WhatsApp, Canva, or further edits. Your changes are auto-saved in this browser.</p>
+
+      <div class="section-title">Branding</div>
+      <div class="field-grid">
+        <div class="field full">
+          <label for="title">Title</label>
+          <input id="title" value="YOUR MUSALLA NAME">
+        </div>
+        <div class="field">
+          <label for="subtitle">Subtitle</label>
+          <input id="subtitle" value="JAMAAH TIMES">
+        </div>
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" value="ADD LOCATION HERE">
+        </div>
+      </div>
+
+      <div class="section-title">Prayer Times</div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="fajr">Fajr</label>
+          <input id="fajr" value="15 MIN AFTER ADHAN">
+        </div>
+        <div class="field">
+          <label for="dhuhr">Dhuhr</label>
+          <input id="dhuhr" value="1:30">
+        </div>
+        <div class="field">
+          <label for="asr">Asr</label>
+          <input id="asr" value="4:45">
+        </div>
+        <div class="field">
+          <label for="maghrib">Maghrib</label>
+          <input id="maghrib" value="AT ADHAN">
+        </div>
+        <div class="field">
+          <label for="isha">Isha</label>
+          <input id="isha" value="7:45">
+        </div>
+      </div>
+      <p class="hint">Use exact times, or text like <code>AT ADHAN</code> or <code>15 MIN AFTER ADHAN</code>. Longer Fajr text is automatically scaled to fit.</p>
+
+      <div class="actions">
+        <button id="download-svg" class="primary" type="button">Download SVG</button>
+        <button id="copy-svg" class="ghost" type="button">Copy SVG</button>
+      </div>
+
+      <div class="secondary-actions">
+        <button id="download-png" class="ghost" type="button">Download PNG</button>
+        <button id="reset" class="ghost" type="button">Reset</button>
+        <button id="clear-save" class="warn" type="button">Clear Saved</button>
+      </div>
+
+      <div class="status" id="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card preview-card">
+      <div class="topbar">
+        <div class="badge">Live preview</div>
+        <div class="badge">GitHub Pages friendly</div>
+      </div>
+      <div class="preview-wrap">
+        <div id="preview" aria-label="Live preview"></div>
+      </div>
+      <p class="footer-note">Use this as a general-purpose template for any masjid, musalla, or prayer space. No build tools required.</p>
+    </section>
+  </main>
+
+  <script>
+    const storageKey = "lighthaus-musalla-profile-builder";
+
+    const defaults = {
+      title: "YOUR MUSALLA NAME",
+      subtitle: "JAMAAH TIMES",
+      location: "ADD LOCATION HERE",
+      fajr: "15 MIN AFTER ADHAN",
+      dhuhr: "1:30",
+      asr: "4:45",
+      maghrib: "AT ADHAN",
+      isha: "7:45"
+    };
+
+    const prayerRows = [
+      { name: "FAJR", key: "fajr", y: 336, size: 32, family: "Arial, Helvetica, sans-serif", tracking: "1.2" },
+      { name: "DHUHR", key: "dhuhr", y: 454, size: 50, family: "Georgia, 'Times New Roman', serif", tracking: "0.6" },
+      { name: "ASR", key: "asr", y: 572, size: 50, family: "Georgia, 'Times New Roman', serif", tracking: "0.6" },
+      { name: "MAGHRIB", key: "maghrib", y: 690, size: 34, family: "Arial, Helvetica, sans-serif", tracking: "1" },
+      { name: "ISHA", key: "isha", y: 808, size: 50, family: "Georgia, 'Times New Roman', serif", tracking: "0.6" }
+    ];
+
+    const ids = Object.keys(defaults);
+    const preview = document.getElementById("preview");
+    const status = document.getElementById("status");
+
+    function setStatus(message) {
+      status.textContent = message;
+      if (message) {
+        window.clearTimeout(setStatus.timer);
+        setStatus.timer = window.setTimeout(() => {
+          status.textContent = "";
+        }, 2400);
+      }
+    }
+
+    function escapeXml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&apos;");
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        return { ...defaults, ...saved };
+      } catch {
+        return { ...defaults };
+      }
+    }
+
+    function readForm() {
+      const data = {};
+      ids.forEach((id) => {
+        const value = document.getElementById(id).value.trim();
+        data[id] = value || defaults[id];
+      });
+      return data;
+    }
+
+    function saveState(data) {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+    }
+
+    function applyState(data) {
+      ids.forEach((id) => {
+        document.getElementById(id).value = data[id] ?? defaults[id];
+      });
+    }
+
+    function buildSvg(data) {
+      const rows = prayerRows.map((row) => {
+        const rawValue = data[row.key];
+        const isLong = rawValue.length > 10;
+        const size = isLong ? Math.max(row.size - 6, 28) : row.size;
+        const family = isLong ? "Arial, Helvetica, sans-serif" : row.family;
+        const tracking = isLong ? "0.8" : row.tracking;
+
+        return `
+        <g>
+          <text x="264" y="${row.y}" fill="#F4EFE5" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="2">${row.name}</text>
+          <text x="816" y="${row.y}" text-anchor="end" fill="#E7CF97" font-family="${family}" font-size="${size}" font-weight="700" letter-spacing="${tracking}">${escapeXml(rawValue)}</text>
+        </g>
+      `;
+      }).join("");
+
+      return `
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="138" y1="96" x2="933" y2="984" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171719"/>
+      <stop offset="1" stop-color="#090909"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="540" y1="146" x2="540" y2="930" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7CF97"/>
+      <stop offset="1" stop-color="#B89961"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 130) rotate(90) scale(340 430)">
+      <stop stop-color="rgba(231,207,151,0.14)"/>
+      <stop offset="1" stop-color="rgba(231,207,151,0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="1080" rx="72" fill="url(#bg)"/>
+  <rect width="1080" height="1080" rx="72" fill="url(#glow)"/>
+  <circle cx="540" cy="540" r="456" stroke="url(#gold)" stroke-width="2.5" opacity="0.9"/>
+  <circle cx="540" cy="540" r="422" stroke="#E7CF97" stroke-width="1.2" opacity="0.16"/>
+  <path d="M260 262H820" stroke="#E7CF97" stroke-width="1.5" opacity="0.42"/>
+  <path d="M260 860H820" stroke="#E7CF97" stroke-width="1.5" opacity="0.42"/>
+
+  <text x="540" y="170" text-anchor="middle" fill="#F4EFE5" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="4">${escapeXml(data.title)}</text>
+  <text x="540" y="220" text-anchor="middle" fill="#B8AD98" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="7">${escapeXml(data.subtitle)}</text>
+  <text x="540" y="252" text-anchor="middle" fill="#A89E8D" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3">${escapeXml(data.location)}</text>
+
+  <g opacity="0.28" stroke="#E7CF97" stroke-width="1.2">
+    <path d="M264 352H816"/>
+    <path d="M264 470H816"/>
+    <path d="M264 588H816"/>
+    <path d="M264 706H816"/>
+    <path d="M264 824H816"/>
+  </g>
+
+  ${rows}
+</svg>`.trim();
+    }
+
+    function render() {
+      const data = readForm();
+      saveState(data);
+      preview.innerHTML = buildSvg(data);
+    }
+
+    function downloadBlob(filename, blob) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSvg() {
+      const svg = buildSvg(readForm());
+      downloadBlob("lighthaus-musalla-profile.svg", new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+      setStatus("SVG downloaded");
+    }
+
+    async function copySvg() {
+      try {
+        await navigator.clipboard.writeText(buildSvg(readForm()));
+        setStatus("SVG copied to clipboard");
+      } catch {
+        setStatus("Clipboard copy failed");
+      }
+    }
+
+    function downloadPng() {
+      const svg = buildSvg(readForm());
+      const img = new Image();
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob((pngBlob) => {
+          if (pngBlob) {
+            downloadBlob("lighthaus-musalla-profile.png", pngBlob);
+            setStatus("PNG downloaded");
+          } else {
+            setStatus("PNG export failed");
+          }
+          URL.revokeObjectURL(url);
+        }, "image/png");
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        setStatus("PNG export failed");
+      };
+
+      img.src = url;
+    }
+
+    function resetForm() {
+      applyState(defaults);
+      render();
+      setStatus("Reset to defaults");
+    }
+
+    function clearSaved() {
+      localStorage.removeItem(storageKey);
+      applyState(defaults);
+      render();
+      setStatus("Saved browser data cleared");
+    }
+
+    ids.forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+    });
+
+    document.getElementById("download-svg").addEventListener("click", downloadSvg);
+    document.getElementById("copy-svg").addEventListener("click", copySvg);
+    document.getElementById("download-png").addEventListener("click", downloadPng);
+    document.getElementById("reset").addEventListener("click", resetForm);
+    document.getElementById("clear-save").addEventListener("click", clearSaved);
+
+    applyState(loadState());
+    render();
+  </script>
+</body>
+</html>

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prayer Time WhatsApp Icon Builder</title>
   <meta name="description" content="Build a WhatsApp-ready prayer time profile image and edit prayer times in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0d0d0e;
@@ -36,14 +39,14 @@
         radial-gradient(circle at bottom right, rgba(184, 150, 88, 0.09), transparent 24%),
         linear-gradient(180deg, #101113 0%, #090909 100%);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
     }
 
     .shell {
       width: min(1280px, calc(100% - 28px));
       margin: 14px auto;
       display: grid;
-      grid-template-columns: 390px minmax(0, 1fr);
+      grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
@@ -64,7 +67,7 @@
 
     h1 {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       font-size: 34px;
       line-height: 1.05;
     }
@@ -185,6 +188,7 @@
 
     .preview-card {
       padding: 18px;
+      min-width: 0;
     }
 
     .topbar {
@@ -216,9 +220,16 @@
     }
 
     #preview {
-      width: min(100%, 860px);
+      width: min(100%, calc(100vh - 110px), 760px);
       aspect-ratio: 1 / 1;
       display: block;
+      border-radius: 34px;
+    }
+
+    #preview svg {
+      display: block;
+      width: 100%;
+      height: auto;
       border-radius: 34px;
     }
 
@@ -237,6 +248,10 @@
 
       .controls {
         position: static;
+      }
+
+      #preview {
+        width: min(100%, 760px);
       }
     }
 
@@ -351,11 +366,11 @@
     };
 
     const prayerRows = [
-      { name: "FAJR", key: "fajr", y: 336, size: 32, family: "Arial, Helvetica, sans-serif", tracking: "1.2" },
-      { name: "DHUHR", key: "dhuhr", y: 454, size: 50, family: "Georgia, 'Times New Roman', serif", tracking: "0.6" },
-      { name: "ASR", key: "asr", y: 572, size: 50, family: "Georgia, 'Times New Roman', serif", tracking: "0.6" },
-      { name: "MAGHRIB", key: "maghrib", y: 690, size: 34, family: "Arial, Helvetica, sans-serif", tracking: "1" },
-      { name: "ISHA", key: "isha", y: 808, size: 50, family: "Georgia, 'Times New Roman', serif", tracking: "0.6" }
+      { name: "FAJR", arabic: "الفجر", key: "fajr", y: 336, size: 34, family: "'Montserrat', Arial, Helvetica, sans-serif", tracking: "1.2" },
+      { name: "DHUHR", arabic: "الظهر", key: "dhuhr", y: 454, size: 58, family: "'Cormorant Garamond', Georgia, 'Times New Roman', serif", tracking: "0.3" },
+      { name: "ASR", arabic: "العصر", key: "asr", y: 572, size: 58, family: "'Cormorant Garamond', Georgia, 'Times New Roman', serif", tracking: "0.3" },
+      { name: "MAGHRIB", arabic: "المغرب", key: "maghrib", y: 690, size: 36, family: "'Montserrat', Arial, Helvetica, sans-serif", tracking: "1" },
+      { name: "ISHA", arabic: "العشاء", key: "isha", y: 808, size: 58, family: "'Cormorant Garamond', Georgia, 'Times New Roman', serif", tracking: "0.3" }
     ];
 
     const ids = Object.keys(defaults);
@@ -414,12 +429,13 @@
         const rawValue = data[row.key];
         const isLong = rawValue.length > 10;
         const size = isLong ? Math.max(row.size - 6, 28) : row.size;
-        const family = isLong ? "Arial, Helvetica, sans-serif" : row.family;
+        const family = isLong ? "'Montserrat', Arial, Helvetica, sans-serif" : row.family;
         const tracking = isLong ? "0.8" : row.tracking;
 
         return `
         <g>
-          <text x="264" y="${row.y}" fill="#F4EFE5" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="2">${row.name}</text>
+          <text x="264" y="${row.y}" fill="#F4EFE5" font-family="'Montserrat', Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="2">${row.name}</text>
+          <text x="264" y="${row.y + 34}" fill="#B8AD98" font-family="'Noto Naskh Arabic', serif" font-size="24" font-weight="700" direction="rtl" unicode-bidi="plaintext">${row.arabic}</text>
           <text x="816" y="${row.y}" text-anchor="end" fill="#E7CF97" font-family="${family}" font-size="${size}" font-weight="700" letter-spacing="${tracking}">${escapeXml(rawValue)}</text>
         </g>
       `;
@@ -449,9 +465,9 @@
   <path d="M260 262H820" stroke="#E7CF97" stroke-width="1.5" opacity="0.42"/>
   <path d="M260 860H820" stroke="#E7CF97" stroke-width="1.5" opacity="0.42"/>
 
-  <text x="540" y="170" text-anchor="middle" fill="#F4EFE5" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="4">${escapeXml(data.title)}</text>
-  <text x="540" y="220" text-anchor="middle" fill="#B8AD98" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="7">${escapeXml(data.subtitle)}</text>
-  <text x="540" y="252" text-anchor="middle" fill="#A89E8D" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3">${escapeXml(data.location)}</text>
+  <text x="540" y="170" text-anchor="middle" fill="#F4EFE5" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="4">${escapeXml(data.title)}</text>
+  <text x="540" y="220" text-anchor="middle" fill="#B8AD98" font-family="'Montserrat', Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="7">${escapeXml(data.subtitle)}</text>
+  <text x="540" y="252" text-anchor="middle" fill="#A89E8D" font-family="'Montserrat', Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3">${escapeXml(data.location)}</text>
 
   <g opacity="0.28" stroke="#E7CF97" stroke-width="1.2">
     <path d="M264 352H816"/>

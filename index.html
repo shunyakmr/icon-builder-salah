@@ -376,6 +376,7 @@
     const ids = Object.keys(defaults);
     const preview = document.getElementById("preview");
     const status = document.getElementById("status");
+    let updatedAt = new Date().toISOString();
 
     function setStatus(message) {
       status.textContent = message;
@@ -399,6 +400,7 @@
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        updatedAt = saved.updatedAt || updatedAt;
         return { ...defaults, ...saved };
       } catch {
         return { ...defaults };
@@ -415,13 +417,32 @@
     }
 
     function saveState(data) {
-      localStorage.setItem(storageKey, JSON.stringify(data));
+      localStorage.setItem(storageKey, JSON.stringify({ ...data, updatedAt }));
     }
 
     function applyState(data) {
       ids.forEach((id) => {
         document.getElementById(id).value = data[id] ?? defaults[id];
       });
+    }
+
+    function formatUpdatedAt(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) {
+        return "";
+      }
+
+      const day = date.getDate();
+      const suffix = day % 10 === 1 && day !== 11
+        ? "st"
+        : day % 10 === 2 && day !== 12
+          ? "nd"
+          : day % 10 === 3 && day !== 13
+            ? "rd"
+            : "th";
+      const month = new Intl.DateTimeFormat("en-GB", { month: "long" }).format(date);
+
+      return `${day}${suffix} ${month} ${date.getFullYear()}`;
     }
 
     function buildSvg(data) {
@@ -478,6 +499,8 @@
   </g>
 
   ${rows}
+
+  <text x="540" y="918" text-anchor="middle" fill="#8D8577" font-family="'Montserrat', Arial, Helvetica, sans-serif" font-size="18" font-weight="600" letter-spacing="2.8" opacity="0.72">UPDATED ${escapeXml(formatUpdatedAt(updatedAt).toUpperCase())}</text>
 </svg>`.trim();
     }
 
@@ -545,6 +568,7 @@
     }
 
     function resetForm() {
+      updatedAt = new Date().toISOString();
       applyState(defaults);
       render();
       setStatus("Reset to defaults");
@@ -552,13 +576,17 @@
 
     function clearSaved() {
       localStorage.removeItem(storageKey);
+      updatedAt = new Date().toISOString();
       applyState(defaults);
       render();
       setStatus("Saved browser data cleared");
     }
 
     ids.forEach((id) => {
-      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("input", () => {
+        updatedAt = new Date().toISOString();
+        render();
+      });
     });
 
     document.getElementById("download-svg").addEventListener("click", downloadSvg);
